@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy Birthday Marwan</title>
+<style>
+:root{--pink:#ef8eb5;--deep:#c65383;--ink:#75435b;--cream:#fff9fb}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",Tahoma,Arial,sans-serif}
+body{overflow-x:hidden;background:linear-gradient(145deg,#fffafb,#ffeaf2 55%,#fff2f7);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.screen{min-height:100svh;display:none;position:relative;overflow:hidden;align-items:center;justify-content:center;padding:24px}
+.screen.active{display:flex}
+.floaties{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;color:#f2a1bf;opacity:.75;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-12vh) rotate(0)}to{transform:translateY(115vh) rotate(360deg)}}
+.intro-card{position:relative;z-index:2;width:min(94vw,680px);padding:clamp(22px,4vw,38px);border:1px solid #f4d8e3;border-radius:34px;background:#ffffffd9;box-shadow:0 22px 65px #d58ba51c;text-align:center}
+.arc-title{width:min(100%,520px);height:125px;margin:0 auto -6px;overflow:visible}
+.arc-title text{font-family:Georgia,serif;font-weight:900;letter-spacing:2px;fill:#d76596}
+
+.arc-title{width:min(100%,520px);height:88px;margin:0 auto -2px;overflow:visible}
+.marwan-title{font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,2.35rem);font-weight:1000;letter-spacing:2px;color:#d76596;line-height:1;margin:-4px 0 12px;text-align:center}
+.ready{direction:ltr;unicode-bidi:isolate}
+.intro-confetti{z-index:1}
+.intro-confetti i{width:9px;height:17px;border-radius:2px;opacity:.9;animation-duration:4.8s}
+.balloon-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.balloon{position:absolute;bottom:-100px;width:34px;height:44px;border-radius:50% 50% 46% 46%;background:var(--balloon);box-shadow:inset -6px -5px 0 #0000000c;animation:balloonRise var(--duration) linear infinite;animation-delay:var(--delay)}
+.balloon:before{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--balloon)}
+.balloon:after{content:"";position:absolute;left:50%;top:49px;width:1px;height:58px;background:#d9a8ba;opacity:.65}
+@keyframes balloonRise{from{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-55vh) rotate(7deg)}to{transform:translateY(-115vh) rotate(-5deg)}}
+@media(max-width:560px){.arc-title{height:76px}.marwan-title{font-size:1.85rem;margin-bottom:8px}}
+
+.cat{width:clamp(220px,42vw,340px);height:clamp(220px,42vw,340px);object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 12px 12px #c67e9b24)}
+.ready{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:1000;letter-spacing:2px;color:#c65383;margin:8px 0 22px}
+.actions{display:flex;justify-content:center;gap:18px;align-items:center;min-height:62px;direction:ltr}
+.btn{padding:13px 35px;border-radius:999px;font-weight:900;box-shadow:0 7px 0 #00000010;transition:transform .18s,box-shadow .18s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #00000010}
+.yes{background:linear-gradient(135deg,#f7a6c4,#e879a5);color:white;font-size:1.1rem}
+.no{background:#fff;color:#bd6a8c;border:1px solid #f0c8d8;position:relative}
+.tiny{font-size:.8rem;color:#b98299;margin-top:18px}
+#party{background:radial-gradient(circle at 50% 20%,#fff 0,#fff6fa 45%,#ffe4ef 100%)}
+.party-wrap{position:relative;z-index:2;width:min(100%,950px);height:min(92svh,780px);min-height:580px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.party-title{font-size:clamp(1.5rem,4vw,2.6rem);color:#d45f91;font-weight:1000;margin:8px 0 0;text-shadow:0 3px white}
+.party-sub{color:#a96a85;margin:5px 0 0;font-weight:700}
+.stage{position:relative;width:100%;flex:1;min-height:450px;overflow:hidden}
+.floor{position:absolute;bottom:5%;left:4%;right:4%;height:22px;border-radius:50%;background:#efc4d5;filter:blur(12px);opacity:.7}
+.boy{position:absolute;z-index:2;height:min(73%,510px);max-height:510px;width:auto;max-width:58%;object-fit:contain;left:-55%;bottom:7%;transform:translateX(0);filter:drop-shadow(0 12px 12px #9c607b22)}
+.boy.walk{animation:walkIn 2.7s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes walkIn{0%{left:-55%;transform:translateX(0) rotate(-2deg)}65%{left:47%;transform:translateX(-50%) rotate(2deg)}78%{left:53%;transform:translateX(-50%) rotate(-1deg)}100%{left:50%;transform:translateX(-50%) rotate(0)}}
+.boy.blow{animation:bob .65s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-8px)}}
+.cake-area{position:absolute;z-index:4;bottom:7%;left:50%;transform:translateX(-50%);width:clamp(190px,30vw,280px);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.cake{width:100%;height:190px;position:relative;filter:drop-shadow(0 12px 10px #a76c7b20)}
+.cake-top{position:absolute;bottom:85px;left:14%;width:72%;height:52px;border-radius:50%;background:linear-gradient(#fff9e9,#f7d6a9);border:3px solid #edc995;z-index:3}
+.cake-body{position:absolute;bottom:12px;left:14%;width:72%;height:94px;background:linear-gradient(90deg,#f4a8bd,#ffd3df 45%,#ed91ad);border-radius:12px 12px 24px 24px;border:3px solid #e98eaa}
+.icing{position:absolute;z-index:4;bottom:83px;left:14%;width:72%;height:32px;background:#fff4e7;border-radius:50%;border:2px solid #f4d8c4}
+.drip{position:absolute;top:18px;width:15px;height:35px;border-radius:0 0 12px 12px;background:#fff4e7}
+.drip:nth-child(1){left:22%}.drip:nth-child(2){left:43%;height:25px}.drip:nth-child(3){left:65%;height:39px}.drip:nth-child(4){left:82%;height:23px}
+.candle{position:absolute;z-index:6;bottom:127px;width:10px;height:45px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 5px,#f49cbb 5px 10px);border:1px solid #e58baa;transform-origin:bottom}
+.candle:nth-of-type(4){left:17%}.candle:nth-of-type(5){left:30%}.candle:nth-of-type(6){left:43%}.candle:nth-of-type(7){left:56%}.candle:nth-of-type(8){left:69%}.candle:nth-of-type(9){left:82%}
+.flame{position:absolute;left:50%;top:-17px;transform:translateX(-50%);width:13px;height:19px;background:radial-gradient(ellipse at 50% 65%,#fff8b7 0 24%,#ffbd54 50%,#ff8b55 75%);border-radius:55% 45% 55% 45%;filter:drop-shadow(0 0 7px #ffbd58);animation:flicker .25s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) rotate(8deg) scale(.88)}}
+.candle.out .flame{display:none}
+.candle.out{opacity:.65}
+.puff{position:absolute;z-index:5;bottom:53%;left:calc(50% - 95px);font-size:34px;color:#a9d8ee;opacity:0;pointer-events:none}
+.puff.show{animation:puff .65s ease-out}
+@keyframes puff{0%{opacity:0;transform:translate(-5px,0) scale(.5)}35%{opacity:.9}100%{opacity:0;transform:translate(85px,-10px) scale(1.5)}}
+.instructions{position:relative;z-index:6;text-align:center;margin-top:-2px}
+.instructions h2{color:#c65383;font-size:clamp(1.1rem,3vw,1.6rem);margin:0 0 7px}
+.progress{display:flex;justify-content:center;gap:8px;margin:8px 0 12px;direction:ltr}
+.dot{width:13px;height:13px;border-radius:50%;background:#f2c8d8;border:2px solid #e7a5bf}
+.dot.done{background:#d95f91;border-color:#d95f91;box-shadow:0 0 0 4px #d95f9120}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.control{padding:11px 20px;border-radius:999px;background:#d96898;color:#fff;font-weight:800;box-shadow:0 5px 0 #b94d7c}
+.control.alt{background:#fff;color:#b75c83;border:1px solid #efc6d7;box-shadow:0 5px 0 #ead4dd}
+.status{min-height:22px;color:#a96a85;font-size:.9rem;margin:9px 0 0}
+.finish{position:absolute;z-index:10;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#fff7fbeF;backdrop-filter:blur(5px);padding:25px}
+.finish.show{display:flex;animation:fade .7s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.finish h1{font-size:clamp(2rem,7vw,4.5rem);color:#d34f89;margin:0}
+.finish p{font-size:clamp(1.1rem,3vw,1.6rem);color:#9e5575}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:18px;background:hsl(var(--h),80%,70%);animation:confetti 3.8s linear infinite;animation-delay:var(--d);left:var(--x);transform:rotate(var(--r))}
+@keyframes confetti{to{top:110%;transform:translateX(55px) rotate(720deg)}}
+@media(max-width:560px){.screen{padding:14px}.intro-card{border-radius:26px}.arc-title{height:105px}.party-wrap{min-height:550px;height:94svh}.stage{min-height:390px}.boy{height:66%;max-width:70%;bottom:9%}.cake-area{width:190px;bottom:8%}.cake{height:165px}.cake-top{bottom:75px}.cake-body{height:82px;bottom:8px}.icing{bottom:73px}.candle{bottom:112px;height:38px}.puff{bottom:50%}}
+
+/* Marwan stays beside the cake after arriving; blowing pose swaps in briefly. */
+.boy.walk{left:50%;animation:walkIn 2.7s cubic-bezier(.2,.8,.25,1) forwards}
+.boy.arrived{left:50%;transform:translateX(-50%);animation:none!important;}
+@keyframes walkIn{
+  0%{left:-55%;transform:translateX(0) rotate(-2deg)}
+  65%{left:47%;transform:translateX(-50%) rotate(2deg)}
+  78%{left:53%;transform:translateX(-50%) rotate(-1deg)}
+  100%{left:50%;transform:translateX(-50%) rotate(0)}
+}
+.boy.blow{left:50%;animation:none}
+.boy-blowing{opacity:0;pointer-events:none;left:50%;transform:translateX(-50%);}
+.stage.is-blowing #boy{opacity:0;left:50%;transform:translateX(-50%);animation:none!important}
+.stage.is-blowing #boy-blowing{opacity:1;left:50%;transform:translateX(-50%);}
+.boy{transition:opacity .12s ease}
+.candle .flame{transition:opacity .16s,transform .16s}
+.candle.going-out .flame{animation:flameOut .28s ease-in forwards}
+@keyframes flameOut{to{opacity:0;transform:translateX(-50%) scale(.05) rotate(35deg)}}
+.candle.out .flame{display:none}
+.candle.out:after{content:"";position:absolute;left:50%;top:-25px;width:15px;height:19px;border-radius:50%;border-top:2px solid #b8b8b8;opacity:0;transform:translateX(-50%);animation:smokeRise .8s ease-out .05s}
+@keyframes smokeRise{0%{opacity:.65;transform:translate(-50%,5px) scale(.6)}100%{opacity:0;transform:translate(-50%,-19px) scale(1.3)}}
+.puff{left:calc(50% - 12px);bottom:47%;width:24px;height:24px;font-size:0;opacity:0;z-index:7}
+.puff i{position:absolute;display:block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 0,#bdeeff 55%,#8bd5f0 100%);opacity:0}
+.puff i:nth-child(1){left:0;top:9px}.puff i:nth-child(2){left:10px;top:4px;width:13px;height:13px}.puff i:nth-child(3){left:17px;top:12px;width:8px;height:8px}
+.puff b{position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:#d8f6ff}
+.puff.show{animation:airTravel .62s ease-out forwards}
+.puff.show i,.puff.show b{animation:airBubble .62s ease-out forwards}
+@keyframes airTravel{0%{opacity:0;transform:translate(0,0) scale(.65)}18%{opacity:1}100%{opacity:0;transform:translate(var(--air-x,12px),76px) scale(1.65)}}
+@keyframes airBubble{0%{opacity:0}20%{opacity:.95}100%{opacity:0;transform:translate(12px,48px) scale(1.25)}}
+
+
+/* Mobile alignment fix: keep the English birthday heading centered and LTR. */
+.party-title{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:center;
+  width:100%;
+  max-width:100%;
+  margin:8px auto 0;
+  line-height:1.18;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.party-sub{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:center;
+  width:100%;
+  max-width:100%;
+  margin:6px auto 0;
+  line-height:1.4;
+}
+@media(max-width:560px){
+  .party-wrap{width:100%;padding-inline:10px}
+  .party-title{
+    font-size:clamp(1.25rem,5.4vw,1.8rem);
+    letter-spacing:0;
+    padding-inline:4px;
+  }
+  .party-sub{
+    font-size:clamp(.88rem,3.7vw,1.05rem);
+    padding-inline:6px;
+  }
+}
+
+
+/* Family memories album */
+.memories-screen{background:linear-gradient(145deg,#fffafb,#ffeaf2 55%,#fff2f7);align-items:flex-start!important;overflow-y:auto!important}
+.memories-wrap{position:relative;z-index:2;width:min(1100px,100%);margin:auto;padding:clamp(18px,4vw,42px) 0;text-align:center}
+.memory-kicker{font-size:.78rem;letter-spacing:.22em;color:#c36b91;font-weight:900}
+.memories-wrap h1{margin:9px 0;color:#c65383;font-size:clamp(2rem,5vw,3.3rem)}
+.memory-intro{margin:0;color:#98637a;font-size:clamp(1rem,2.5vw,1.2rem);font-weight:700}
+.memory-count{display:inline-block;margin:17px 0 22px;padding:7px 17px;border-radius:30px;background:#fff;border:1px solid #f2d4e0;color:#bc6488;font-weight:800}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,2vw,19px);align-items:start}
+.memory-card{position:relative;display:block;width:100%;padding:7px 7px 18px;background:#fff;border:1px solid #f1dce5;border-radius:9px;box-shadow:0 7px 20px #b96b851c;transform:rotate(var(--tilt));transition:transform .22s,box-shadow .22s}
+.memory-card:nth-child(3n){--tilt:1.7deg}.memory-card:nth-child(3n + 1){--tilt:-1.4deg}.memory-card:nth-child(3n + 2){--tilt:.5deg}
+.memory-card:hover{transform:translateY(-5px) rotate(0) scale(1.025);box-shadow:0 13px 26px #b96b8533;z-index:2}
+.memory-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:#fff0f5}
+.memory-number{position:absolute;bottom:2px;left:0;right:0;color:#b77a91;font-size:.72rem;font-weight:800}
+.memory-end{margin:28px 0 14px;color:#c65383;font-size:clamp(1.1rem,3vw,1.45rem);font-weight:900}
+.memory-replay{position:relative;z-index:2}
+.memory-lightbox{position:fixed;z-index:30;inset:0;display:none;align-items:center;justify-content:center;background:#24121eeF;padding:55px 54px 70px}
+.memory-lightbox.open{display:flex}
+.memory-lightbox img{max-width:min(88vw,900px);max-height:78svh;object-fit:contain;border-radius:8px;box-shadow:0 15px 55px #0008}
+.lightbox-close,.lightbox-arrow{position:absolute;border:0;color:white;background:#ffffff25;border-radius:50%;display:grid;place-items:center}
+.lightbox-close{top:17px;right:18px;width:43px;height:43px;font-size:2rem}
+.lightbox-arrow{top:50%;width:44px;height:44px;font-size:2.4rem;line-height:1;transform:translateY(-50%)}
+.lightbox-arrow.prev{left:12px}.lightbox-arrow.next{right:12px}
+.lightbox-index{position:absolute;bottom:22px;color:white;font-weight:800}
+@media(max-width:760px){.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.memories-wrap{padding:18px 0}.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.memory-card{padding:5px 5px 16px}.memory-lightbox{padding:55px 42px 65px}}
+
+
+/* Gentle floating motion and clear spacing around album captions */
+.memory-kicker{
+  display:block;
+  width:100%;
+  margin:10px auto 30px;
+  padding:10px 12px;
+  line-height:1.5;
+  animation:memoryFloat 3.2s ease-in-out infinite;
+}
+.memory-grid{margin-top:0}
+.memory-end{
+  display:block;
+  width:100%;
+  margin:38px auto 24px;
+  padding:16px 12px;
+  line-height:1.35;
+  animation:memoryFloat 3.2s ease-in-out infinite;
+}
+@keyframes memoryFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+@media(max-width:560px){
+ .memory-kicker{margin:8px auto 25px;padding:12px 8px}
+ .memory-end{margin:32px auto 22px;padding:14px 8px}
+}
+
+
+/* Final fireworks celebration */
+#finale{background:#050509;color:#fff;direction:ltr;text-align:center;isolation:isolate}
+.final-night{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#171326 0,#080811 48%,#020205 100%)}
+.final-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 22%,#fff9 50%,transparent 100%),radial-gradient(1px 1px at 72% 18%,#fff8 50%,transparent 100%),radial-gradient(2px 2px at 88% 72%,#fff8 50%,transparent 100%),radial-gradient(1px 1px at 35% 82%,#fff9 50%,transparent 100%);background-size:260px 230px;opacity:.7}
+.final-content{position:relative;z-index:2;width:min(100%,1000px);padding:24px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80svh}
+.final-kicker{color:#f8c9ff;font-size:clamp(.8rem,2vw,1rem);letter-spacing:.28em;font-weight:900;margin-bottom:22px;text-shadow:0 0 18px #e879ff}
+.final-message{display:flex;flex-direction:column;align-items:center;gap:7px;font-family:Georgia,'Times New Roman',serif;font-weight:1000;text-transform:uppercase;text-shadow:0 0 12px #fff8,0 0 28px #c45cff;}
+.final-line{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(1px,.6vw,7px);font-size:clamp(2rem,8.8vw,6.4rem);line-height:1.08}
+.final-line.small{font-size:clamp(1.65rem,6.2vw,4.5rem)}
+.final-line span{display:inline-block;opacity:0;transform:translateY(-45px) scale(.35) rotate(18deg);animation:letterPop .75s cubic-bezier(.2,.85,.25,1.2) forwards;animation-delay:calc(var(--i)*.075s);color:hsl(calc(var(--i)*31 + 185),100%,78%)}
+@keyframes letterPop{65%{opacity:1;transform:translateY(8px) scale(1.18) rotate(-5deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.final-sign{font-size:clamp(1rem,3vw,1.45rem);color:#f7d9ff;margin:24px 0 0;opacity:0;animation:fade .9s ease forwards;animation-delay:5.2s;text-shadow:0 0 15px #df75ff}
+.final-restart{margin-top:32px;background:linear-gradient(135deg,#f4a5ff,#9d7bff);color:#180b2a;box-shadow:0 0 25px #b16aff80;padding:13px 30px;opacity:0;pointer-events:none;animation:restartIn .8s ease forwards;animation-delay:9s}
+@keyframes restartIn{to{opacity:1;pointer-events:auto}}
+.firework{position:absolute;width:2px;height:2px;pointer-events:none}
+.firework i{position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;background:hsl(var(--hue),100%,70%);box-shadow:0 0 8px hsl(var(--hue),100%,70%),0 0 18px hsl(var(--hue),100%,65%);transform:rotate(var(--angle)) translateY(0) scale(.2);opacity:0;animation:burst 1.5s ease-out forwards}
+@keyframes burst{8%{opacity:1}75%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(var(--distance)) scale(.15)}}
+@media(max-width:560px){.final-content{padding:18px 5px}.final-line{gap:1px}.final-message{gap:12px}.final-kicker{letter-spacing:.16em}}
+
+</style>
+</head>
+<body>
+<section id="intro" class="screen active">
+ <div class="confetti intro-confetti" id="introConfetti"></div>
+ <div class="balloon-layer" id="introBalloons"></div>
+ <main class="intro-card">
+  <svg class="arc-title" viewBox="0 0 520 100" aria-label="Happy Birthday">
+   <defs><path id="curve" d="M 35,28 Q 260,125 485,28"/></defs>
+   <text font-size="38"><textPath href="#curve" startOffset="50%" text-anchor="middle">HAPPY BIRTHDAY</textPath></text>
+  </svg>
+  <div class="marwan-title">MARWAN</div>
+  <img class="cat" src="memory-01.webp" alt="Spider-Man holding a birthday cake">
+  <div class="ready" dir="ltr">ARE YOU READY?</div>
+  <div class="actions">
+   <button class="btn yes" id="yes">YES!</button>
+   <button class="btn no" id="no">NO</button>
+  </div>
+  <div class="tiny" dir="ltr">A little birthday surprise is waiting for you 💗</div>
+ </main>
+</section>
+<section id="party" class="screen">
+ <div class="floaties" id="hearts2"></div>
+ <div class="confetti" id="confetti"></div>
+ <main class="party-wrap">
+  <h1 class="party-title">YAY! HAPPY BIRTHDAY MARWAN!</h1>
+  <p class="party-sub">Make a wish and blow out your candles ✨</p>
+  <div class="stage">
+   <div class="floor"></div>
+   <img id="boy" class="boy" src="memory-02.webp" alt="Marwan">
+   <img id="boy-blowing" class="boy boy-blowing" src="memory-03.webp" alt="Marwan blowing out the candles">
+   <div class="puff" id="puff" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+   <div class="cake-area">
+    <div class="cake">
+     <div class="cake-body"></div>
+     <div class="icing"><i class="drip"></i><i class="drip"></i><i class="drip"></i><i class="drip"></i></div>
+     <div class="cake-top"></div>
+     <div class="candle"><span class="flame"></span></div>
+     <div class="candle"><span class="flame"></span></div>
+     <div class="candle"><span class="flame"></span></div>
+     <div class="candle"><span class="flame"></span></div>
+     <div class="candle"><span class="flame"></span></div>
+     <div class="candle"><span class="flame"></span></div>
+    </div>
+   </div>
+  </div>
+  <div class="instructions">
+   <h2 id="prompt">انفخ على الشموع أو اضغط 6 مرات عشان تطفيها!</h2>
+   <div class="progress" id="progress">
+    <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+   </div>
+   <div class="controls">
+    <button class="control" id="mic">🎤 شغّل الميكروفون</button>
+    <button class="control alt" id="tap">🕯️ اضغط هنا بدل النفخ</button>
+   </div>
+   <div class="status" id="status">مروان بيمشي ناحية التورتة... استعد!</div>
+  </div>
+ </main>
+ <div class="finish" id="finish">
+  <div class="confetti" id="confetti2"></div>
+  <div style="font-size:4rem">🎉🎂🎈</div>
+  <h1>HAPPY BIRTHDAY MARWAN!</h1>
+  <p>كل سنة وإنت طيب يا مروان! 💙</p>
+  <button class="control" onclick="location.reload()">العب تاني</button>
+ </div>
+</section>
+
+<section id="memories" class="screen memories-screen" aria-label="ذكريات العيلة">
+ <div class="confetti" id="memoryConfetti"></div>
+ <div class="floaties" id="memoryHearts"></div>
+ <main class="memories-wrap">
+  <div class="memory-kicker">A LITTLE ALBUM FULL OF LOVE</div>
+  <div class="memory-grid" id="memoryGrid">
+<button class="memory-card" type="button" data-index="0" aria-label="Open memory 1"><img loading="lazy" src="memory-04.webp" alt="Family memory 1"><span class="memory-number">01</span></button>
+<button class="memory-card" type="button" data-index="1" aria-label="Open memory 2"><img loading="lazy" src="memory-05.webp" alt="Family memory 2"><span class="memory-number">02</span></button>
+<button class="memory-card" type="button" data-index="2" aria-label="Open memory 3"><img loading="lazy" src="memory-06.webp" alt="Family memory 3"><span class="memory-number">03</span></button>
+<button class="memory-card" type="button" data-index="3" aria-label="Open memory 4"><img loading="lazy" src="memory-07.webp" alt="Family memory 4"><span class="memory-number">04</span></button>
+<button class="memory-card" type="button" data-index="4" aria-label="Open memory 5"><img loading="lazy" src="memory-08.webp" alt="Family memory 5"><span class="memory-number">05</span></button>
+<button class="memory-card" type="button" data-index="5" aria-label="Open memory 6"><img loading="lazy" src="memory-09.webp" alt="Family memory 6"><span class="memory-number">06</span></button>
+<button class="memory-card" type="button" data-index="6" aria-label="Open memory 7"><img loading="lazy" src="memory-10.webp" alt="Family memory 7"><span class="memory-number">07</span></button>
+<button class="memory-card" type="button" data-index="7" aria-label="Open memory 8"><img loading="lazy" src="memory-11.webp" alt="Family memory 8"><span class="memory-number">08</span></button>
+<button class="memory-card" type="button" data-index="8" aria-label="Open memory 9"><img loading="lazy" src="memory-12.webp" alt="Family memory 9"><span class="memory-number">09</span></button>
+<button class="memory-card" type="button" data-index="9" aria-label="Open memory 10"><img loading="lazy" src="memory-13.webp" alt="Family memory 10"><span class="memory-number">10</span></button>
+<button class="memory-card" type="button" data-index="10" aria-label="Open memory 11"><img loading="lazy" src="memory-14.webp" alt="Family memory 11"><span class="memory-number">11</span></button>
+<button class="memory-card" type="button" data-index="11" aria-label="Open memory 12"><img loading="lazy" src="memory-15.webp" alt="Family memory 12"><span class="memory-number">12</span></button>
+<button class="memory-card" type="button" data-index="12" aria-label="Open memory 13"><img loading="lazy" src="memory-16.webp" alt="Family memory 13"><span class="memory-number">13</span></button>
+<button class="memory-card" type="button" data-index="13" aria-label="Open memory 14"><img loading="lazy" src="memory-17.webp" alt="Family memory 14"><span class="memory-number">14</span></button>
+<button class="memory-card" type="button" data-index="14" aria-label="Open memory 15"><img loading="lazy" src="memory-18.webp" alt="Family memory 15"><span class="memory-number">15</span></button>
+<button class="memory-card" type="button" data-index="15" aria-label="Open memory 16"><img loading="lazy" src="memory-19.webp" alt="Family memory 16"><span class="memory-number">16</span></button>
+<button class="memory-card" type="button" data-index="16" aria-label="Open memory 17"><img loading="lazy" src="memory-20.webp" alt="Family memory 17"><span class="memory-number">17</span></button>
+<button class="memory-card" type="button" data-index="17" aria-label="Open memory 18"><img loading="lazy" src="memory-21.webp" alt="Family memory 18"><span class="memory-number">18</span></button>
+<button class="memory-card" type="button" data-index="18" aria-label="Open memory 19"><img loading="lazy" src="memory-22.webp" alt="Family memory 19"><span class="memory-number">19</span></button>
+<button class="memory-card" type="button" data-index="19" aria-label="Open memory 20"><img loading="lazy" src="memory-23.webp" alt="Family memory 20"><span class="memory-number">20</span></button>
+<button class="memory-card" type="button" data-index="20" aria-label="Open memory 21"><img loading="lazy" src="memory-24.webp" alt="Family memory 21"><span class="memory-number">21</span></button>
+<button class="memory-card" type="button" data-index="21" aria-label="Open memory 22"><img loading="lazy" src="memory-25.webp" alt="Family memory 22"><span class="memory-number">22</span></button>
+<button class="memory-card" type="button" data-index="22" aria-label="Open memory 23"><img loading="lazy" src="memory-26.webp" alt="Family memory 23"><span class="memory-number">23</span></button>
+<button class="memory-card" type="button" data-index="23" aria-label="Open memory 24"><img loading="lazy" src="memory-27.webp" alt="Family memory 24"><span class="memory-number">24</span></button>
+<button class="memory-card" type="button" data-index="24" aria-label="Open memory 25"><img loading="lazy" src="memory-28.webp" alt="Family memory 25"><span class="memory-number">25</span></button>
+<button class="memory-card" type="button" data-index="25" aria-label="Open memory 26"><img loading="lazy" src="memory-29.webp" alt="Family memory 26"><span class="memory-number">26</span></button>
+<button class="memory-card" type="button" data-index="26" aria-label="Open memory 27"><img loading="lazy" src="memory-30.webp" alt="Family memory 27"><span class="memory-number">27</span></button>
+<button class="memory-card" type="button" data-index="27" aria-label="Open memory 28"><img loading="lazy" src="memory-31.webp" alt="Family memory 28"><span class="memory-number">28</span></button>
+<button class="memory-card" type="button" data-index="28" aria-label="Open memory 29"><img loading="lazy" src="memory-32.webp" alt="Family memory 29"><span class="memory-number">29</span></button>
+<button class="memory-card" type="button" data-index="29" aria-label="Open memory 30"><img loading="lazy" src="memory-33.webp" alt="Family memory 30"><span class="memory-number">30</span></button>
+<button class="memory-card" type="button" data-index="30" aria-label="Open memory 31"><img loading="lazy" src="memory-34.webp" alt="Family memory 31"><span class="memory-number">31</span></button>
+<button class="memory-card" type="button" data-index="31" aria-label="Open memory 32"><img loading="lazy" src="memory-35.webp" alt="Family memory 32"><span class="memory-number">32</span></button>
+<button class="memory-card" type="button" data-index="32" aria-label="Open memory 33"><img loading="lazy" src="memory-36.webp" alt="Family memory 33"><span class="memory-number">33</span></button>
+<button class="memory-card" type="button" data-index="33" aria-label="Open memory 34"><img loading="lazy" src="memory-37.webp" alt="Family memory 34"><span class="memory-number">34</span></button>
+<button class="memory-card" type="button" data-index="34" aria-label="Open memory 35"><img loading="lazy" src="memory-38.webp" alt="Family memory 35"><span class="memory-number">35</span></button>
+<button class="memory-card" type="button" data-index="35" aria-label="Open memory 36"><img loading="lazy" src="memory-39.webp" alt="Family memory 36"><span class="memory-number">36</span></button>
+<button class="memory-card" type="button" data-index="36" aria-label="Open memory 37"><img loading="lazy" src="memory-40.webp" alt="Family memory 37"><span class="memory-number">37</span></button>
+<button class="memory-card" type="button" data-index="37" aria-label="Open memory 38"><img loading="lazy" src="memory-41.webp" alt="Family memory 38"><span class="memory-number">38</span></button>
+<button class="memory-card" type="button" data-index="38" aria-label="Open memory 39"><img loading="lazy" src="memory-42.webp" alt="Family memory 39"><span class="memory-number">39</span></button>
+<button class="memory-card" type="button" data-index="39" aria-label="Open memory 40"><img loading="lazy" src="memory-43.webp" alt="Family memory 40"><span class="memory-number">40</span></button>
+<button class="memory-card" type="button" data-index="40" aria-label="Open memory 41"><img loading="lazy" src="memory-44.webp" alt="Family memory 41"><span class="memory-number">41</span></button>
+<button class="memory-card" type="button" data-index="41" aria-label="Open memory 42"><img loading="lazy" src="memory-45.webp" alt="Family memory 42"><span class="memory-number">42</span></button>
+<button class="memory-card" type="button" data-index="42" aria-label="Open memory 43"><img loading="lazy" src="memory-46.webp" alt="Family memory 43"><span class="memory-number">43</span></button>
+<button class="memory-card" type="button" data-index="43" aria-label="Open memory 44"><img loading="lazy" src="memory-47.webp" alt="Family memory 44"><span class="memory-number">44</span></button>
+<button class="memory-card" type="button" data-index="44" aria-label="Open memory 45"><img loading="lazy" src="memory-48.webp" alt="Family memory 45"><span class="memory-number">45</span></button>
+<button class="memory-card" type="button" data-index="45" aria-label="Open memory 46"><img loading="lazy" src="memory-49.webp" alt="Family memory 46"><span class="memory-number">46</span></button>
+<button class="memory-card" type="button" data-index="46" aria-label="Open memory 47"><img loading="lazy" src="memory-50.webp" alt="Family memory 47"><span class="memory-number">47</span></button>
+<button class="memory-card" type="button" data-index="47" aria-label="Open memory 48"><img loading="lazy" src="memory-51.webp" alt="Family memory 48"><span class="memory-number">48</span></button>
+<button class="memory-card" type="button" data-index="48" aria-label="Open memory 49"><img loading="lazy" src="memory-52.webp" alt="Family memory 49"><span class="memory-number">49</span></button>
+<button class="memory-card" type="button" data-index="49" aria-label="Open memory 50"><img loading="lazy" src="memory-53.webp" alt="Family memory 50"><span class="memory-number">50</span></button>
+<button class="memory-card" type="button" data-index="50" aria-label="Open memory 51"><img loading="lazy" src="memory-54.webp" alt="Family memory 51"><span class="memory-number">51</span></button>
+<button class="memory-card" type="button" data-index="51" aria-label="Open memory 52"><img loading="lazy" src="memory-55.webp" alt="Family memory 52"><span class="memory-number">52</span></button>
+  </div>
+  <p class="memory-end">HAPPY BIRTHDAY MARWAN</p>
+  <button class="control memory-replay" id="finalReady" type="button">جاهز؟ 🎆</button>
+ </main>
+ <div class="memory-lightbox" id="memoryLightbox" aria-hidden="true">
+  <button class="lightbox-close" id="memoryClose" type="button" aria-label="إغلاق">×</button>
+  <button class="lightbox-arrow prev" id="memoryPrev" type="button" aria-label="الصورة السابقة">‹</button>
+  <img id="memoryLarge" alt="صورة من ذكريات العيلة">
+  <button class="lightbox-arrow next" id="memoryNext" type="button" aria-label="الصورة التالية">›</button>
+  <div class="lightbox-index" id="memoryIndex"></div>
+ </div>
+</section>
+
+
+<section id="finale" class="screen" aria-label="Final birthday fireworks">
+ <div class="final-night" id="finalNight"><div class="final-stars"></div></div>
+ <main class="final-content">
+  <div class="final-kicker">ONE LAST SURPRISE FOR YOU</div>
+  <div class="final-message" aria-label="HAPPY BIRTHDAY TO YOU MARWAN">
+   <div class="final-line" id="finalHappy"></div>
+   <div class="final-line" id="finalBirthday"></div>
+   <div class="final-line small" id="finalToYou"></div>
+   <div class="final-line" id="finalMarwan"></div>
+  </div>
+  <p class="final-sign">MAY ALL YOUR WISHES COME TRUE! ✨</p>
+  <button class="control final-restart" id="backToStart" type="button" disabled>BACK TO START ↻</button>
+ </main>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+function makeHearts(id,count=22){
+ const host=$(id);
+ for(let i=0;i<count;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♥','❤','♡'][i%3];h.style.left=Math.random()*100+'%';h.style.fontSize=(10+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*9)+'s';h.style.animationDelay=(-Math.random()*14)+'s';host.appendChild(h)}
+}
+makeHearts('hearts2');
+
+const arrivalBoy=$('boy');
+arrivalBoy.addEventListener('animationend', (event)=>{
+ if(event.animationName==='walkIn'){
+  arrivalBoy.classList.remove('walk');
+  arrivalBoy.classList.add('arrived');
+ }
+},{once:true});
+makeConfetti('introConfetti');
+(function makeBalloons(){
+ const host=$('introBalloons');
+ const colors=['#f48fb1','#ffd166','#9bd6e8','#c7a4e8','#f7b89c','#a8d8b9'];
+ for(let i=0;i<13;i++){
+  const b=document.createElement('span');b.className='balloon';
+  b.style.left=(Math.random()*100)+'%';
+  b.style.setProperty('--balloon',colors[i%colors.length]);
+  b.style.setProperty('--duration',(9+Math.random()*9)+'s');
+  b.style.setProperty('--delay',(-Math.random()*16)+'s');
+  b.style.transform='scale('+(0.65+Math.random()*.55)+')';
+  host.appendChild(b);
+ }
+})();
+
+function makeConfetti(id){
+ const host=$(id);for(let i=0;i<70;i++){const e=document.createElement('i');e.style.setProperty('--x',Math.random()*100+'%');e.style.setProperty('--h',Math.floor(Math.random()*360));e.style.setProperty('--d',(-Math.random()*4)+'s');e.style.setProperty('--r',Math.random()*180+'deg');host.appendChild(e)}
+}
+makeConfetti('confetti');makeConfetti('confetti2');
+let noCount=0;
+$('no').addEventListener('pointerenter',ev=>{noCount++;const b=$('no');const pad=20;const x=Math.random()*(window.innerWidth-b.offsetWidth-pad*2)+pad;const y=Math.random()*(window.innerHeight-b.offsetHeight-pad*2)+pad;b.style.position='fixed';b.style.left=x+'px';b.style.top=y+'px';b.style.zIndex=20;if(noCount%2===0){$('yes').style.transform=`scale(${1+Math.min(noCount*.06,.6)})`}});
+$('no').addEventListener('click',()=>{noCount++;const b=$('no');b.style.position='fixed';b.style.left=Math.random()*(innerWidth-b.offsetWidth)+'px';b.style.top=Math.random()*(innerHeight-b.offsetHeight)+'px'});
+$('yes').addEventListener('click',()=>{
+ startBirthdayMusic();
+ $('intro').classList.remove('active');$('party').classList.add('active');
+ setTimeout(()=>$('boy').classList.add('walk'),250);
+ setTimeout(()=>$('status').textContent='وصل مروان! يلا نطفي الشموع 🎂',3100);
+});
+let blown=0, audioCtx=null, stream=null, micActive=false, lastPuff=0;
+let birthdayCtx=null, birthdayLoop=null;
+function startBirthdayMusic(){
+ try{
+  birthdayCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const melody=[
+   [392,.38],[392,.18],[440,.56],[392,.56],[523,.56],[494,.95],
+   [392,.38],[392,.18],[440,.56],[392,.56],[587,.56],[523,.95],
+   [392,.38],[392,.18],[784,.56],[659,.56],[523,.56],[494,.56],[440,.95],
+   [698,.38],[698,.18],[659,.56],[523,.56],[587,.56],[523,1.05]
+  ];
+  const beat=()=>{
+   if(!birthdayCtx)return;
+   let t=birthdayCtx.currentTime+.12;
+   melody.forEach(([freq,duration])=>{
+    const osc=birthdayCtx.createOscillator(), gain=birthdayCtx.createGain();
+    osc.type='triangle';osc.frequency.value=freq;
+    gain.gain.setValueAtTime(.0001,t);
+    gain.gain.exponentialRampToValueAtTime(.10,t+.025);
+    gain.gain.setTargetAtTime(.0001,t+duration*.78,.055);
+    osc.connect(gain);gain.connect(birthdayCtx.destination);
+    osc.start(t);osc.stop(t+duration);
+    t+=duration+.035;
+   });
+   birthdayLoop=setTimeout(beat,(t-birthdayCtx.currentTime)*1000+900);
+  };
+  birthdayCtx.resume().then(beat);
+ }catch(e){/* Music is optional if the browser blocks audio. */}
+}
+function blowOne(){
+ if(blown>=6)return;
+ const candles=[...document.querySelectorAll('.candle')];
+ const current=candles[blown];
+ const stage=document.querySelector('.stage');
+ const targetPositions=[-34,-21,-8,8,21,34];
+ // Marwan has already arrived: stay planted at the cake and only switch his pose.
+ $('boy').classList.remove('walk');
+ $('boy').classList.add('arrived');
+ stage.classList.add('is-blowing');
+ $('puff').style.setProperty('--air-x',targetPositions[blown]+'px');
+ $('puff').classList.remove('show');
+ void $('puff').offsetWidth;
+ $('puff').classList.add('show');
+ current.classList.add('going-out');
+ setTimeout(()=>current.classList.add('out'),260);
+ $('progress').children[blown].classList.add('done');
+ blown++;
+ setTimeout(()=>{
+  stage.classList.remove('is-blowing');
+  $('boy').classList.add('arrived');
+  $('puff').classList.remove('show');
+ },620);
+ if(blown===6){
+  $('prompt').textContent='أشطررر مروان';
+  $('status').textContent='';
+  $('mic').disabled=true;$('tap').disabled=true;
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  setTimeout(()=>{
+   $('party').classList.remove('active');
+   $('memories').classList.add('active');
+   makeConfetti('memoryConfetti');
+   makeHearts('memoryHearts',26);
+  },850);
+ }else{
+  $('prompt').textContent=`عاش يا مروان! فاضل ${6-blown} شمعة`;
+  $('status').textContent='نفخة كمان أو اضغط الزر 💨';
+ }
+}
+$('tap').addEventListener('click',blowOne);
+$('mic').addEventListener('click',async()=>{
+ if(!navigator.mediaDevices?.getUserMedia){$('status').textContent='الميكروفون مش متاح هنا؛ استخدم زر الضغط.';return}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const source=audioCtx.createMediaStreamSource(stream), analyser=audioCtx.createAnalyser();
+  analyser.fftSize=1024;source.connect(analyser);
+  const data=new Uint8Array(analyser.fftSize);micActive=true;
+  $('mic').textContent='🎤 الميكروفون شغال — انفخ!';
+  $('status').textContent='قرب من الميكروفون وانفخ بقوة ناحية الشموع 💨';
+  function listen(){
+   if(!micActive||blown>=6)return;
+   analyser.getByteTimeDomainData(data);
+   let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}
+   const rms=Math.sqrt(sum/data.length),now=Date.now();
+   if(rms>.105&&now-lastPuff>850){lastPuff=now;blowOne()}
+   requestAnimationFrame(listen);
+  }listen();
+ }catch(e){$('status').textContent='مش قادر أفتح الميكروفون. استخدم زر الضغط بدل النفخ.'}
+});
+
+const memoryImages=[...document.querySelectorAll('.memory-card img')].map(img=>img.src);
+let memoryCurrent=0;
+function openMemory(index){
+ memoryCurrent=(index+memoryImages.length)%memoryImages.length;
+ $('memoryLarge').src=memoryImages[memoryCurrent];
+ $('memoryIndex').textContent=`${memoryCurrent+1} / ${memoryImages.length}`;
+ $('memoryLightbox').classList.add('open');
+ $('memoryLightbox').setAttribute('aria-hidden','false');
+}
+function closeMemory(){
+ $('memoryLightbox').classList.remove('open');
+ $('memoryLightbox').setAttribute('aria-hidden','true');
+}
+document.querySelectorAll('.memory-card').forEach(card=>{
+ card.addEventListener('click',()=>openMemory(Number(card.dataset.index)));
+});
+$('memoryPrev').addEventListener('click',()=>openMemory(memoryCurrent-1));
+$('memoryNext').addEventListener('click',()=>openMemory(memoryCurrent+1));
+$('memoryClose').addEventListener('click',closeMemory);
+$('memoryLightbox').addEventListener('click',e=>{if(e.target===$('memoryLightbox'))closeMemory()});
+document.addEventListener('keydown',e=>{
+ if(!$('memoryLightbox').classList.contains('open'))return;
+ if(e.key==='Escape')closeMemory();
+ if(e.key==='ArrowLeft')openMemory(memoryCurrent+1);
+ if(e.key==='ArrowRight')openMemory(memoryCurrent-1);
+});
+
+
+// Final animated birthday screen: enter after the memories album.
+function fillFinalWord(id,word,startIndex=0){
+ const host=$(id);
+ [...word].forEach((letter,index)=>{
+  const span=document.createElement('span');
+  span.textContent=letter===' '?'\u00a0':letter;
+  span.style.setProperty('--i',startIndex+index);
+  host.appendChild(span);
+ });
+}
+fillFinalWord('finalHappy','HAPPY',0);
+fillFinalWord('finalBirthday','BIRTHDAY',6);
+fillFinalWord('finalToYou','TO YOU',15);
+fillFinalWord('finalMarwan','MARWAN',22);
+let fireworksTimer=null,fireworksStop=null;
+function launchFirework(){
+ const host=$('finalNight');
+ const burst=document.createElement('div');burst.className='firework';
+ burst.style.left=(8+Math.random()*84)+'%';
+ burst.style.top=(10+Math.random()*65)+'%';
+ const hue=Math.floor(Math.random()*360);
+ for(let i=0;i<24;i++){
+  const particle=document.createElement('i');
+  particle.style.setProperty('--angle',(i*15)+'deg');
+  particle.style.setProperty('--hue',hue+Math.floor(Math.random()*35));
+  particle.style.setProperty('--distance',(45+Math.random()*75)+'px');
+  particle.style.animationDelay=(Math.random()*.16)+'s';
+  burst.appendChild(particle);
+ }
+ host.appendChild(burst);
+ setTimeout(()=>burst.remove(),1900);
+}
+function startFinale(){
+ $('memories').classList.remove('active');
+ $('finale').classList.add('active');
+ $('backToStart').disabled=true;
+ setTimeout(()=>$('backToStart').disabled=false,9000);
+ window.scrollTo(0,0);
+ launchFirework();
+ fireworksTimer=setInterval(launchFirework,420);
+}
+$('finalReady').addEventListener('click',startFinale);
+$('backToStart').addEventListener('click',()=>{
+ if(fireworksTimer)clearInterval(fireworksTimer);
+ location.reload();
+});
+
+</script>
+</body>
+</html>
